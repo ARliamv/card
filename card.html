@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💌</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <!-- Google Font-->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background-color: #2f0909; /* Dark red background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .card {
+        width: 720px; /* Larger overall card size */
+        height: 450px; /* Larger overall card size */
+        position: relative;
+        -webkit-perspective: 1400px; /* Adjusted for larger card */
+        perspective: 1400px;
+        transition: 1s; /* Original transition for hover tilt */
+        opacity: 0; /* Start invisible for fade-in */
+        transform: translateY(50px); /* Start shifted down for fade-up */
+      }
+
+      /* Fade-up class for smooth entrance */
+      .card.show {
+        opacity: 1;
+        transform: translateY(0);
+        transition: transform 1s ease; /* Smooth after show */
+      }
+
+      .card:hover {
+        transform: rotate(-5deg); /* Original slight rotation on hover */
+      }
+
+      .card:hover .outside {
+        transform: rotateY(-130deg); /* Original flip open on hover */
+      }
+
+      .outside,
+      .inside {
+        height: 100%;
+        width: 50%;
+        position: absolute;
+        left: 50.1%;
+      }
+
+      .inside {
+        background: linear-gradient(to left, #a61c34, #8a1328); /* Matching red gradient */
+        padding: 25px; /* Slightly increased for larger card */
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centers the content group vertically */
+        align-items: center;
+        left: 50%;
+        color: #ffe6e6; /* soft pinkish text */
+      }
+
+      .inside p {
+        font-size: 18px; /* Larger font as requested */
+        line-height: 1.4; /* Natural spacing between lines */
+        margin-bottom: 10px; /* Adjusted gap for larger text */
+        max-width: 85%; /* Keeps text from stretching too wide */
+        font-weight: 400; /* Normal weight for a soft, elegant look */
+      }
+
+      .inside p:last-of-type {
+        margin-bottom: 15px; /* Extra space before the emoji */
+      }
+
+      .inside h1 {
+        font-size: 80px; /* Larger emoji as requested */
+        line-height: 80px;
+        color: #ffb3b3; /* light red present emoji */
+        margin: 0; /* No extra margin to keep it tight */
+      }
+
+      .outside {
+        -webkit-transform-style: preserve-3d;
+        transform-style: preserve-3d;
+        z-index: 1;
+        transform-origin: left;
+        transition: 2s; /* Original smooth flip transition */
+        cursor: pointer;
+      }
+
+      .front,
+      .back {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: rotateX(0deg);
+      }
+
+      .front {
+        background: linear-gradient(to right, #a61c34, #8a1328); /* Red gradient front */
+        color: #ffe6e6;
+      }
+
+      .back {
+        transform: rotateY(180deg);
+        background: linear-gradient(to left, #a61c34, #8a1328); /* Red gradient back */
+      }
+
+      .outside p {
+        font-size: 19px; /* Scaled up from original 22px for larger card */
+        text-transform: none;
+        margin-top: 35px; /* Scaled up from 30px to position text higher, avoid overlap */
+        text-align: center;
+        letter-spacing: 2px;
+        color: #ffe6e6; /* Light text on red background */
+        font-weight: 600;
+      }
+
+      /* Cake setup like original, but scaled for larger card to prevent overlap */
+      .cake {
+        width: 100%;
+        position: absolute;
+        bottom: 35px; /* Scaled up from 30px for larger card */
+      }
+
+      .top-layer,
+      .middle-layer,
+      .bottom-layer {
+        height: 90px; /* Scaled up from 80px */
+        width: 270px; /* Scaled up from 240px */
+        background-repeat: repeat;
+        background-size: 68px 110px; /* Scaled from 60px 100px */
+        background-position: 32px 0; /* Adjusted from 28px */
+        background-image: linear-gradient(
+            transparent 56px, /* Scaled from 50px */
+            #ffb3b3 56px,
+            #ffb3b3 68px, /* Scaled from 60px */
+            transparent 68px
+          ),
+          radial-gradient(circle at 34px 6px, #a61c34 34px, #ff6666 35px); /* Scaled from 30px 5px */
+        border-radius: 12px 12px 0 0; /* Slightly larger radius */
+        position: relative;
+        margin: auto;
+      }
+
+      .middle-layer {
+        transform: scale(0.85);
+        top: 7px; /* Scaled from 6px */
+      }
+
+      .top-layer {
+        transform: scale(0.7);
+        top: 30px; /* Scaled from 26px */
+      }
+
+      .candle {
+        height: 50px; /* Scaled up from 45px */
+        width: 17px; /* Scaled up from 15px */
+        background: repeating-linear-gradient(
+          45deg,
+          #ffb3b3 0,
+          #ffb3b3 6px, /* Scaled pattern from 5px */
+          #ff6666 6px,
+          #ff6666 12px /* Scaled from 10px */
+        ); /* red candle */
+        position: absolute;
+        margin: auto;
+        left: 0;
+        right: 0;
+        bottom: 230px; /* Adjusted from 202px for larger card height, positions candle on top layer without overlap */
+      }
+
+      .candle:before {
+        content: "";
+        position: absolute;
+        height: 18px; /* Scaled up from 16px */
+        width: 18px; /* Scaled up from 16px */
+        background-color: #ffcc00; /* candle flame */
+        border-radius: 0 50% 50% 50%;
+        bottom: 55px; /* Adjusted from 48px for larger candle */
+        transform: rotate(45deg);
+        left: -1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="outside">
+        <div class="front">
+          <p>To the one who makes my heart smile 💖</p>
+          <div class="cake">
+            <div class="top-layer"></div>
+            <div class="middle-layer"></div>
+            <div class="bottom-layer"></div>
+            <div class="candle"></div>
+          </div>
+        </div>
+        <div class="back"></div>
+      </div>
+      <div class="inside">
+        <p>Happy Blessed Birthday, my love 💕</p>
+        <p>I feel so lucky to have you in my life.</p>
+        <p>Thank you for making me smile every day and for being my favorite person.</p>
+        <p>I hope today is as special as you are to me.💌</p>
+        <h1>&#127873;</h1>
+      </div>
+    </div>
+
+    <script>
+      // Trigger the fade-up on page load by adding 'show' class
+      window.addEventListener("load", () => {
+        setTimeout(() => { // Small delay for smooth load
+          document.querySelector('.card').classList.add('show');
+        }, 100);
+      });
+    </script>
+  </body>
+</html>
